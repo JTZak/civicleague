@@ -607,6 +607,197 @@ a { color: var(--blue-700); }
 }
 .detail-rows .row .v { color: var(--ink-soft); }
 
+/* Featured homes */
+.homes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+.home-card {
+  margin: 0;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.home-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.home-photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--green-950);
+  cursor: zoom-in;
+}
+.home-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.home-card:hover .home-photo img { transform: scale(1.04); }
+.home-photo:focus-visible { outline: 3px solid var(--gold-500); outline-offset: -3px; }
+.home-zoom {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--green-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.home-card:hover .home-zoom,
+.home-photo:focus-visible .home-zoom { opacity: 1; transform: none; }
+@media (hover: none) { .home-zoom { opacity: 1; transform: none; } }
+.home-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px 22px;
+  border-top: 3px solid var(--gold-500);
+}
+.home-num {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-500);
+  padding-right: 18px;
+  border-right: 1px solid var(--line);
+  font-variant-numeric: lining-nums;
+}
+.home-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin-bottom: 2px;
+}
+.home-desc {
+  display: block;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--green-900);
+}
+
+/* Facebook callout */
+.fb-callout {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 44px;
+  padding: 26px 30px;
+  background: var(--blue-100);
+  border: 1px solid #cbd9e7;
+  border-radius: 12px;
+}
+.fb-badge {
+  flex: 0 0 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--blue-800);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fb-text { flex: 1; }
+.fb-text h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  color: var(--blue-900);
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+.fb-text p { color: #3d5470; font-size: 16px; }
+.btn-fb {
+  background: var(--blue-800);
+  color: #fff;
+  white-space: nowrap;
+}
+.btn-fb:hover { background: var(--blue-700); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 84px;
+  background: rgba(8, 18, 12, 0.96);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.lightbox[hidden] { display: none; }
+.lightbox.open { opacity: 1; }
+.lb-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+}
+.lb-img {
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.lb-caption { color: #e9ede2; font-size: 16px; text-align: center; }
+.lb-count {
+  color: var(--gold-300);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-right: 12px;
+}
+.lb-btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.lb-btn:focus-visible { outline: 2px solid var(--gold-300); outline-offset: 3px; }
+.lb-close { top: 18px; right: 18px; }
+.lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox, .home-card, .home-photo img, .home-zoom { transition: none; }
+  .home-card:hover, .home-card:hover .home-photo img { transform: none; }
+}
+
 /* ---------- Gallery ---------- */
 .gallery-grid {
   display: grid;
@@ -930,4 +1121,37 @@ a { color: var(--blue-700); }
   .footer-grid { grid-template-columns: 1fr; }
   .utility-bar .est { display: none; }
   .ticket-info { padding: 32px 26px; }
+  .homes-grid { grid-template-columns: 1fr; gap: 24px; }
+  .home-card figcaption { padding: 18px 20px; gap: 14px; }
+  .home-num { font-size: 28px; padding-right: 14px; }
+  .home-desc { font-size: 19px; }
+  .fb-callout { flex-direction: column; text-align: center; padding: 28px 22px; gap: 16px; }
+  .lightbox { padding: 64px 12px 96px; }
+  .lb-prev, .lb-next { top: auto; bottom: 24px; transform: none; }
+  .lb-prev { left: calc(50% - 60px); }
+  .lb-next { right: calc(50% - 60px); }
+  .utility-bar .util-fb-long { display: none; }
+}
+
+/* Utility bar Facebook link */
+.utility-bar .util-fb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold-300);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.utility-bar .util-fb:hover { color: #fff; }
+
+/* Small phones: keep the header and top bar inside the screen */
+@media (max-width: 480px) {
+  .header-inner { gap: 12px; min-height: 72px; }
+  .brand { gap: 10px; }
+  .brand-mark.logo-img { width: 40px; height: 40px; }
+  .brand-text .brand-name { font-size: 18px; }
+  .brand-text .brand-sub { font-size: 10.5px; letter-spacing: 0.16em; }
+  .utility-bar { font-size: 11px; letter-spacing: 0.08em; }
+  .utility-bar .util-ms { display: none; }
 }
