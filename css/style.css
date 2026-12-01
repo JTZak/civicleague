@@ -749,86 +749,10 @@ a { color: var(--blue-700); }
 }
 .auction-close svg { color: var(--gold-600); flex: 0 0 auto; }
 
-.trip-feature {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  background: var(--green-900);
-  color: #eef1e6;
-  border-radius: 14px;
-  overflow: hidden;
-  text-decoration: none;
-  box-shadow: var(--shadow-md);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.trip-feature:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -16px rgba(20, 30, 20, 0.45); }
-.trip-feature:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
-.trip-photo { display: block; position: relative; min-height: 300px; overflow: hidden; background: var(--green-950); }
-.trip-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.trip-feature:hover .trip-photo img { transform: scale(1.04); }
-.trip-text {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 40px 44px;
-}
-.trip-eyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-300);
-}
-.trip-title {
-  font-family: var(--serif);
-  font-size: clamp(24px, 2.6vw, 31px);
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff;
-}
-.trip-desc { color: #c9d3c1; font-size: 16.5px; line-height: 1.6; }
-.trip-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  color: var(--gold-300);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.trip-link svg { transition: transform 0.2s ease; }
-.trip-feature:hover .trip-link svg { transform: translateX(4px); }
-
-.auction-subhead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  margin: 56px 0 22px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--gold-500);
-}
-.auction-subhead h3 {
-  font-family: var(--serif);
-  font-size: 27px;
-  color: var(--green-900);
-}
-.auction-subhead span { color: var(--ink-faint); font-size: 15px; }
-
 .auction-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 .auction-card {
   display: flex;
@@ -842,7 +766,7 @@ a { color: var(--blue-700); }
   box-shadow: var(--shadow-sm);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.auction-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.auction-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .auction-card:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
 /* BetterWorld thumbnails are 3:2 with white padding baked in, so match that shape on white */
 .ac-photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #fff; }
@@ -857,60 +781,64 @@ a { color: var(--blue-700); }
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 20px 22px 18px;
+  padding: 15px 16px 14px;
   border-top: 3px solid var(--gold-500);
 }
 .ac-value {
   align-self: flex-start;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--green-800);
   background: var(--green-100);
   border-radius: 20px;
-  padding: 3px 11px;
-  margin-bottom: 12px;
+  padding: 2px 10px;
+  margin-bottom: 9px;
 }
 .ac-title {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 17.5px;
   font-weight: 700;
   line-height: 1.28;
   color: var(--green-900);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
-.ac-desc { color: var(--ink-soft); font-size: 15px; line-height: 1.55; margin-bottom: 18px; }
+.ac-desc { color: var(--ink-soft); font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
 .ac-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 10px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 13px;
   color: var(--ink-faint);
 }
-.ac-foot b { color: var(--ink); font-size: 16px; }
+.ac-foot b { color: var(--ink); font-size: 15px; }
 .ac-bid {
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--blue-700);
 }
 .auction-card:hover .ac-bid { color: var(--green-800); text-decoration: underline; text-underline-offset: 3px; }
 
-.auction-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 44px;
-  text-align: center;
-}
-.auction-cta span { color: var(--ink-faint); font-size: 15px; max-width: 520px; }
+.auction-cta { margin-top: 32px; text-align: center; }
+
+/* Trips tile: same size as the others, dressed in League green */
+.auction-card.is-trip { background: var(--green-900); border-color: var(--green-900); }
+.is-trip .ac-photo { background: var(--green-950); }
+.is-trip .ac-photo img { object-fit: cover; }
+.is-trip .ac-value { background: var(--gold-500); color: var(--green-950); }
+.is-trip .ac-title { color: #fff; }
+.is-trip .ac-desc { color: #c9d3c1; }
+.is-trip .ac-foot { border-top-color: rgba(255, 255, 255, 0.16); color: #a9bfae; }
+.is-trip .ac-foot b { color: #fff; }
+.is-trip .ac-bid,
+.auction-card.is-trip:hover .ac-bid { color: var(--gold-300); }
 
 /* Lightbox */
 .lightbox {
@@ -973,8 +901,8 @@ a { color: var(--blue-700); }
 .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
 
 @media (prefers-reduced-motion: reduce) {
-  .lightbox, .home-card, .home-photo img, .home-zoom, .trip-feature, .trip-photo img, .auction-card, .ac-photo img { transition: none; }
-  .home-card:hover, .home-card:hover .home-photo img, .trip-feature:hover, .trip-feature:hover .trip-photo img, .auction-card:hover, .auction-card:hover .ac-photo img { transform: none; }
+  .lightbox, .home-card, .home-photo img, .home-zoom, .auction-card, .ac-photo img { transition: none; }
+  .home-card:hover, .home-card:hover .home-photo img, .auction-card:hover, .auction-card:hover .ac-photo img { transform: none; }
 }
 
 /* ---------- Gallery ---------- */
@@ -1267,8 +1195,6 @@ a { color: var(--blue-700); }
   .ticket-panel { grid-template-columns: 1fr; }
   .ticket-qr { border-left: 0; border-top: 1px dashed var(--gold-500); }
   .auction-grid { grid-template-columns: repeat(2, 1fr); }
-  .trip-feature { grid-template-columns: 1fr; }
-  .trip-photo { min-height: 0; aspect-ratio: 16 / 9; }
   .name-columns { columns: 2; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -1304,9 +1230,12 @@ a { color: var(--blue-700); }
   .utility-bar .est { display: none; }
   .ticket-info { padding: 32px 26px; }
   .homes-grid { grid-template-columns: 1fr; gap: 24px; }
-  .auction-grid { grid-template-columns: 1fr; gap: 22px; }
-  .trip-text { padding: 28px 24px 30px; }
-  .auction-subhead { margin-top: 44px; }
+  .auction-grid { gap: 12px; }
+  .ac-body { padding: 11px 12px 12px; }
+  .ac-value { font-size: 10px; letter-spacing: 0.08em; padding: 2px 8px; margin-bottom: 7px; }
+  .ac-title { font-size: 15.5px; margin-bottom: 8px; }
+  .ac-desc { display: none; }
+  .ac-foot { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 8px; }
   .home-card figcaption { padding: 18px 20px; gap: 14px; }
   .home-num { font-size: 28px; padding-right: 14px; }
   .home-desc { font-size: 19px; }
@@ -1339,4 +1268,6 @@ a { color: var(--blue-700); }
   .brand-text .brand-sub { font-size: 10.5px; letter-spacing: 0.16em; }
   .utility-bar { font-size: 11px; letter-spacing: 0.08em; }
   .utility-bar .util-ms { display: none; }
+  .auction-close { font-size: 13.5px !important; padding: 7px 14px; }
+  .auction-close .close-day { display: none; }
 }
